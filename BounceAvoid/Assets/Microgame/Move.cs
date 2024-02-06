@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Move : MonoBehaviour
 {
-    public float SPEED = 10.0f;
+    public float SPEED = 12.5f;
     private Vector2 SCREEN_MAX;
     private Vector2 SCREEN_MIN;
     private Vector2 SELF_EXTENTS;
@@ -51,6 +51,17 @@ public class Move : MonoBehaviour
         else if (transform.position.y - SELF_EXTENTS.y < SCREEN_MIN.y) {
             transform.position = (Vector3)new Vector2(transform.position.x, SCREEN_MIN.y + SELF_EXTENTS.y);
         }
+
+        GameObject clockPowerUp = GameObject.Find("clockpowerup");
+        float s = clockPowerUp.GetComponent<PowerUp>().GetRadius();
+        float mindist = s + SELF_EXTENTS.x;
+        Vector2 difference = transform.position - clockPowerUp.transform.position;
+        float distance = difference.magnitude;
+
+            if (distance < mindist) {
+            Debug.Log("touch");
+            clockPowerUp.GetComponent<PowerUp>().Activate();
+            }
 
         // detect game ending collisions
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");

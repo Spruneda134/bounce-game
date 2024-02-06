@@ -5,7 +5,7 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     private float _spawnTimer;
-    public const float SPAWN_INTERVAL = 1.0f;
+    public const float SPAWN_INTERVAL = 3.0f;
     private Vector2 SCREEN_MAX;
     private Vector2 SCREEN_MIN;
 
